@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  }
+  
+  html.animating {
+    scroll-snap-type: none;
+    overflow: hidden;
+  }
+  
+  body.animating {
+    overflow: hidden;
+  }
+  
+  body {
+    @apply text-black bg-white;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-black;
+  }
+  
+  h1 {
+    @apply text-4xl lg:text-6xl;
+  }
+  
+  h2 {
+    @apply text-3xl lg:text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl lg:text-3xl;
+  }
+  
+  h4 {
+    @apply text-xl lg:text-2xl;
+  }
+  
+  p {
+    @apply text-gray-600 leading-relaxed;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-text-primary text-text-light hover:bg-hover-dark focus:ring-gray-500 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent text-text-primary border-2 border-text-primary hover:bg-text-primary hover:text-text-light focus:ring-gray-500;
+  }
+  
+  .btn-ghost {
+    @apply bg-hover-bg text-text-primary hover:bg-border-light focus:ring-gray-300;
+  }
+  
+  .section-padding {
+    @apply py-16 lg:py-24;
+  }
+  
+  .slide-section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    align-items: center;
+    position: relative;
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+    transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Ensure anchor and programmatic scroll stop below fixed nav */
+  scroll-margin-top: 80px;
+  will-change: transform, opacity;
+  }
+
+  /* Disable snapping for specific sections when needed */
+  .no-snap {
+    scroll-snap-align: none !important;
+    scroll-snap-stop: normal !important;
+  }
+  
+  .slide-section.in-view {
+    opacity: 1;
+  transform: translate3d(0, 0, 0);
+  }
+  
+  .slide-content {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  /* Avoid nested scrollbars during initial animations */
+  max-height: none;
+  overflow: visible;
+  }
+  
+  .apple-slide-effect {
+    transform: translate3d(0, 24px, 0);
+    opacity: 0;
+    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+  
+  .apple-slide-effect.visible {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  
+  /* Mobile tuning */
+  @media (max-width: 640px) {
+    html { scroll-snap-type: none; }
+  .slide-section { min-height: auto; padding-top: 4.5rem; padding-bottom: 3rem; scroll-margin-top: 88px; }
+    .apple-slide-effect { transform: translate3d(0, 12px, 0); }
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .gradient-bg {
+    background: linear-gradient(135deg, #000000 0%, #2d3748 100%);
+  }
+  
+  .card {
+    @apply bg-bg-card rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-border-light;
+  }
+  
+  .card-minimal {
+    @apply bg-bg-card rounded-lg shadow-sm hover:shadow-md transition-all duration-300 border border-border-light;
+  }
+  
+  .card-hover {
+    @apply transform hover:-translate-y-2 hover:scale-105 hover:bg-hover-bg;
+  }
+  
+  .professional-shadow {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  }
+  
+  .professional-shadow-hover {
+    box-shadow: 0 8px 25px rgba(201, 169, 110, 0.15);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+  
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+  
+  .bg-pattern {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  /* Subtle bounce animation used in Hero scroll indicator */
+  @keyframes bounce-subtle {
+    0%, 100% { transform: translate3d(-50%, 0, 0); }
+    50% { transform: translate3d(-50%, 6px, 0); }
+  }
+  .animate-bounce-subtle {
+    animation: bounce-subtle 1.8s ease-in-out infinite;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth transitions for all interactive elements */
+/* Limit global transition scope to interactive elements to avoid layout thrash */
+button, a, input, select, textarea, .card, .btn {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .slide-section, .apple-slide-effect { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
